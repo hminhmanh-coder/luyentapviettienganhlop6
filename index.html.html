@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 Chủ Đề Luyện Viết & Chấm Điểm Tiếng Anh Lớp 6</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --good-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --bad: #dc2626;
+      --bad-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+      font-size: 1.85rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Thanh lọc & chọn chủ đề */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .cat-pill {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 0.98rem;
+      color: #334155;
+    }
+
+    .topic-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    select {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .nav-btn {
+      padding: 10px 13px;
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: #cbd5e1;
+    }
+
+    /* Banner minh họa chủ đề */
+    .topic-banner {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .topic-banner svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .prompt-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 15px;
+      border-radius: 8px;
+    }
+
+    .prompt-box ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: 0.94rem;
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .vocab-tag {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .sample-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .sample-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 1.03rem;
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.7;
+      background: #ffffff;
+    }
+
+    .writing-area-divider {
+      margin: 18px 0 14px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button.action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button.action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Kết quả */
+    .result-section {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .score-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .total-score {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-bar-container {
+      height: 22px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 16px 0;
+    }
+
+    .bar-good { background: var(--good); transition: width 0.5s ease; }
+    .bar-improve { background: var(--warn); transition: width 0.5s ease; }
+    .bar-bad { background: var(--bad); transition: width 0.5s ease; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .metric-good { background: var(--good-bg); color: #14532d; }
+    .metric-improve { background: var(--warn-bg); color: #78350f; }
+    .metric-bad { background: var(--bad-bg); color: #7f1d1d; }
+
+    .metric-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .fb-card {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .fb-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .fb-card ul {
+      margin: 0 0 0 18px;
+      padding: 0;
+    }
+
+    .fb-good { border-left: 4px solid var(--good); background: #f0fdf4; }
+    .fb-bad { border-left: 4px solid var(--bad); background: #fef2f2; }
+    .fb-improve { border-left: 4px solid var(--warn); background: #fffbeb; }
+  
+    /* Modal xác nhận & lưu Google Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field-group input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      margin-top: 6px;
+    }
+
+    .summary-item strong {
+      color: #0f172a;
+    }
+
+    .status-msg {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.info { display: block; background: #eff6ff; color: #1d4ed8; }
+    .status-msg.success { display: block; background: #dcfce7; color: #15803d; }
+    .status-msg.error { display: block; background: #fee2e2; color: #b91c1c; }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>30 Chủ Đề Luyện Viết & Chấm Điểm Tiếng Anh Lớp 6</h1>
+      <p>Chọn 1 trong 30 chủ đề chuẩn chương trình lớp 6, viết đoạn văn 60–80 từ và nhận phân tích tỷ lệ % chi tiết</p>
+    </header>
+
+    <!-- Bộ lọc nhóm chủ đề -->
+    <div class="filter-bar" id="filterBar"></div>
+
+    <div class="grid">
+      <!-- Cột trái (rộng): Đề bài + Banner + Khu vực viết bài ngay bên dưới -->
+      <div class="card">
+        <span class="badge" id="topicCatBadge">CHỦ ĐỀ</span>
+        <div class="topic-nav">
+          <button class="nav-btn" onclick="prevTopic()" title="Chủ đề trước">&#8592;</button>
+          <select id="topicSelect" onchange="loadTopic()"></select>
+          <button class="nav-btn" onclick="nextTopic()" title="Chủ đề tiếp theo">&#8594;</button>
+        </div>
+
+        <!-- Banner ảnh minh họa SVG động theo từng chủ đề -->
+        <div class="topic-banner" id="topicBanner"></div>
+
+        <!-- Khối yêu cầu đề bài -->
+        <div class="prompt-box" id="promptBox"></div>
+
+        <!-- Khu vực viết bài của học sinh đặt ngay dưới khối Yêu cầu đề bài -->
+        <div class="writing-area-divider">
+          <span class="badge">BÀI LÀM CỦA HỌC SINH</span>
+          <h2 style="margin-bottom: 10px;">Viết đoạn văn tiếng Anh (60–80 từ)</h2>
+          <textarea id="studentEssay" placeholder="Nhập bài viết tiếng Anh của học sinh tại đây..."></textarea>
+
+          <div class="toolbar">
+            <span>Số từ hiện tại: <strong id="wordCount">0</strong> / 60–80 từ</span>
+            <span id="lengthStatus">Chưa có nội dung</span>
+          </div>
+
+          <div class="btn-group">
+            <button class="action-btn btn-primary" onclick="evaluateEssay()">Chấm điểm & Đánh giá %</button>
+            <button class="action-btn btn-secondary" onclick="fillDemoEssay()">Thử bài mẫu có lỗi</button>
+            <button class="action-btn btn-secondary" onclick="clearEssay()">Xóa bài</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải: Từ vựng & cấu trúc gợi ý + Bài mẫu + Tiêu chí -->
+      <div class="card">
+        <span class="badge">TRỢ GIÚP & TỪ VỰNG</span>
+        <h2 style="margin-bottom: 8px;">Từ vựng & cấu trúc gợi ý:</h2>
+        <div class="vocab-list" id="vocabList"></div>
+
+        <div class="sample-box" style="margin-top: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Bài mẫu tham khảo (60–80 từ):</strong>
+            <button class="sample-toggle" id="toggleSampleBtn" onclick="toggleSample()">Ẩn bài mẫu</button>
+          </div>
+          <p id="sampleText" style="margin: 8px 0 0; font-style: italic; color: #334155;"></p>
+        </div>
+
+        <div style="margin-top: 18px; padding: 14px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 0.88rem; color: #475569;">
+          <strong>Tiêu chí đánh giá tự động:</strong>
+          <ul style="margin: 6px 0 0 18px; padding: 0;">
+            <li><strong>% Hợp lý:</strong> Đạt độ dài 60–80 từ, bám sát từ khóa chủ đề, dùng từ nối và bố cục đủ ý.</li>
+            <li><strong>% Chưa hợp lý:</strong> Lỗi chia động từ (to be, have, thì hiện tại đơn), lỗi dịch Việt-Anh, thiếu số nhiều, viết hoa/dấu câu.</li>
+            <li><strong>% Cần cải thiện:</strong> Bổ sung từ nối (because, and, also, so), tách câu mạch lạc và tránh lặp từ.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kết quả đánh giá -->
+    <div class="card result-section" id="resultSection">
+      <div class="score-header">
+        <div>
+          <span class="badge">KẾT QUẢ ĐÁNH GIÁ</span>
+          <h2 style="margin:0;">Phân Tích Tỷ Lệ Bài Viết</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="total-score" id="gradeLabel">Điểm quy đổi: 0 / 10</div>
+          <button class="action-btn btn-primary" onclick="openSaveModal()">Lưu kết quả vào Google Sheets</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="bar-good" id="barGood" style="width: 0%"></div>
+        <div class="bar-improve" id="barImprove" style="width: 0%"></div>
+        <div class="bar-bad" id="barBad" style="width: 0%"></div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-box metric-good">
+          <span class="metric-value" id="pctGood">0%</span>
+          <span class="metric-label">Hợp lý (Đạt yêu cầu)</span>
+        </div>
+        <div class="metric-box metric-improve">
+          <span class="metric-value" id="pctImprove">0%</span>
+          <span class="metric-label">Cần cải thiện (Nâng cấp)</span>
+        </div>
+        <div class="metric-box metric-bad">
+          <span class="metric-value" id="pctBad">0%</span>
+          <span class="metric-label">Chưa hợp lý (Lỗi sai/Thiếu)</span>
+        </div>
+      </div>
+
+      <div class="feedback-grid">
+        <div class="fb-card fb-good">
+          <h4>1. Phần Hợp Lý (<span id="titleGood">0%</span>)</h4>
+          <ul id="listGood"></ul>
+        </div>
+        <div class="fb-card fb-bad">
+          <h4>2. Phần Chưa Hợp Lý (<span id="titleBad">0%</span>)</h4>
+          <ul id="listBad"></ul>
+        </div>
+        <div class="fb-card fb-improve">
+          <h4>3. Phần Cần Cải Thiện (<span id="titleImprove">0%</span>)</h4>
+          <ul id="listImprove"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hướng dẫn cấu hình Google Apps Script (cho giáo viên/quản trị viên) -->
+  </div>
+
+  <!-- Modal nhập tên học sinh, xem thông tin kết quả, thời gian và bấm OK lưu -->
+  <div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Xác Nhận & Lưu Kết Quả Vào Google Sheets</h3>
+        <button class="modal-close" onclick="closeSaveModal()" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="studentNameInput">Tên học sinh *</label>
+          <input type="text" id="studentNameInput" placeholder="Ví dụ: Nguyễn Minh Anh" />
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="studentClassInput">Lớp</label>
+          <input type="text" id="studentClassInput" placeholder="Ví dụ: 6A1" />
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div style="font-weight:700; color:#1d4ed8; margin-bottom:4px;">Thông tin kết quả làm bài:</div>
+        <div class="summary-grid">
+          <div class="summary-item">Thời gian: <strong id="metaTime">--</strong></div>
+          <div class="summary-item">Số từ: <strong id="metaWords">--</strong></div>
+          <div class="summary-item">Chủ đề: <strong id="metaTopic">--</strong></div>
+          <div class="summary-item">Điểm quy đổi: <strong id="metaScore">--</strong></div>
+          <div class="summary-item">Hợp lý: <strong id="metaGood">--</strong></div>
+          <div class="summary-item">Cần cải thiện: <strong id="metaImprove">--</strong></div>
+          <div class="summary-item" style="grid-column: span 2;">Chưa hợp lý: <strong id="metaBad">--</strong></div>
+        </div>
+      </div>
+
+      <div class="status-msg" id="saveStatusMsg"></div>
+
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button class="action-btn btn-secondary" onclick="closeSaveModal()">Hủy</button>
+        <button class="action-btn btn-primary" id="confirmSaveBtn" onclick="submitToGoogleSheets()">OK - Lưu vào Sheets</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const topics = [{"id": "neighborhood", "cat": "Cuộc sống & Môi trường", "title": "1. My Favorite Place in My Neighborhood", "vi": "Địa điểm yêu thích ở khu phố", "colors": ["#0ea5e9", "#22c55e"], "icon": "park", "desc": "Viết đoạn văn 60–80 từ giới thiệu một địa điểm yêu thích gần nhà em.", "questions": ["Địa điểm đó là gì và nằm ở đâu?", "Em thường đến đó khi nào và đi cùng ai?", "Ở đó có cảnh vật hoặc hoạt động gì?", "Vì sao em thích nơi đó?"], "vocab": ["park", "near my house", "peaceful", "clean", "fresh air", "on weekends", "play badminton", "ride bikes", "relax"], "keywords": ["park", "library", "cafe", "lake", "house", "neighborhood", "go", "like", "love", "because", "weekend", "friend", "family"], "sample": "My favorite place in my neighborhood is the green park near my house. I usually go there on Sunday afternoons with my parents and my younger brother. The park is big and clean with many tall trees, colorful flowers, and a small lake. My brother and I often ride our bikes or play badminton there, while my parents walk and chat. I love this park because the air is fresh and it helps me relax after a busy week.", "demoBuggy": "my favorite place in my neighborhood are the park near my house. I goes there with my friend on sunday. It have many tree and flower. I like play football here. It is very fun"}, {"id": "best_friend", "cat": "Gia đình & Bạn bè", "title": "2. My Best Friend", "vi": "Người bạn thân nhất của em", "colors": ["#f59e0b", "#ef4444"], "icon": "friends", "desc": "Viết đoạn văn 60–80 từ miêu tả người bạn thân nhất của em.", "questions": ["Bạn ấy tên là gì và học cùng lớp/trường không?", "Ngoại hình và tính cách của bạn ấy ra sao?", "Hai bạn thường làm gì cùng nhau?", "Vì sao em quý mến bạn ấy?"], "vocab": ["classmate", "friendly", "kind", "funny", "curly hair", "round face", "help each other", "share", "play sports"], "keywords": ["friend", "name", "class", "friendly", "kind", "funny", "tall", "hair", "eyes", "help", "play", "study", "like", "love", "because"], "sample": "My best friend is Minh, and we are in class 6A together. He is tall with short black hair, bright eyes, and a warm smile. Minh is very friendly, funny, and always ready to help others. After school, we often do our homework together and play football in the schoolyard. On weekends, we sometimes ride our bikes to the bookstore. I love Minh because he is honest and always makes me laugh.", "demoBuggy": "my best friend are Lan. She have long hair and big eye. She is very kind and help me do homework. We often goes to school together and I very like her"}, {"id": "family", "cat": "Gia đình & Bạn bè", "title": "3. My Loving Family", "vi": "Gia đình yêu thương của em", "colors": ["#ec4899", "#8b5cf6"], "icon": "family", "desc": "Viết đoạn văn 60–80 từ giới thiệu về gia đình của em.", "questions": ["Gia đình em có bao nhiêu người?", "Nghề nghiệp và tính cách của bố mẹ ra sao?", "Anh/chị/em của em như thế nào?", "Gia đình em thường làm gì cùng nhau buổi tối/cuối tuần?"], "vocab": ["four people", "hard-working", "caring", "cook dinner", "watch TV", "chat", "happy", "support", "together"], "keywords": ["family", "people", "father", "mother", "brother", "sister", "parents", "work", "cook", "love", "happy", "together", "evening", "weekend"], "sample": "There are four people in my family: my parents, my younger sister, and me. My father is an engineer and my mother is a teacher. They are very hard-working and caring. My little sister is eight years old and she is very cute. In the evening, we always eat dinner together and talk about our day. On weekends, we often watch movies or visit our grandparents. I love my family very much.", "demoBuggy": "There is four people in my family. My father are a doctor and my mother are a nurse. My sister have ten years old. In the evening, we watches TV together and talk."}, {"id": "dream_house", "cat": "Gia đình & Bạn bè", "title": "4. My Dream House", "vi": "Ngôi nhà mơ ước của em", "colors": ["#6366f1", "#06b6d4"], "icon": "house", "desc": "Viết đoạn văn 60–80 từ miêu tả ngôi nhà trong mơ của em.", "questions": ["Ngôi nhà mơ ước ở đâu (bên biển, trên núi, thành phố)?", "Ngôi nhà có bao nhiêu phòng và trông như thế nào?", "Trong nhà có thiết bị thông minh nào?", "Em thích góc nào nhất trong nhà?"], "vocab": ["by the sea", "modern", "smart appliances", "swimming pool", "balcony", "garden", "comfortable", "solar energy", "view"], "keywords": ["house", "dream", "sea", "mountain", "room", "bedroom", "garden", "pool", "smart", "modern", "big", "beautiful", "love", "because"], "sample": "My dream house will be a modern villa by the sea. It will be painted white and blue with a big garden full of flowers. Inside, there will be five comfortable rooms, a large living room, and a sunny balcony overlooking the ocean. The house will use solar energy and have smart robots to clean the floor. My favorite place will be my bedroom with a huge bookshelf. I will feel very happy living there.", "demoBuggy": "my dream house are near the sea. It have five room and a big swimming pool. There is many flower in the garden. I very like my bedroom because it is big"}, {"id": "daily_routine", "cat": "Bản thân & Thói quen", "title": "5. My Daily Routine", "vi": "Thói quen hằng ngày của em", "colors": ["#14b8a6", "#3b82f6"], "icon": "clock", "desc": "Viết đoạn văn 60–80 từ kể về một ngày sinh hoạt bình thường của em.", "questions": ["Em thức dậy và chuẩn bị đi học lúc mấy giờ?", "Buổi sáng và buổi chiều em làm gì?", "Buổi tối em học bài và giải trí thế nào?", "Em đi ngủ lúc mấy giờ?"], "vocab": ["wake up", "brush my teeth", "have breakfast", "go to school", "do homework", "help my mom", "go to bed", "early"], "keywords": ["wake", "get up", "breakfast", "school", "lunch", "afternoon", "evening", "homework", "dinner", "sleep", "bed", "clock", "usually"], "sample": "Every day, I usually wake up at six o'clock. After brushing my teeth and washing my face, I have breakfast with my family and ride my bike to school. My classes start at seven thirty and finish at eleven thirty. In the afternoon, I do my homework and play badminton with my friends. In the evening, I eat dinner, help my mom wash the dishes, and read a comic book before going to bed at ten.", "demoBuggy": "every day I gets up at 6 o'clock. I has breakfast and goes to school at 7 o'clock. In the afternoon, I do my homework and plays football. I go to bed at 10 pm"}, {"id": "dream_school", "cat": "Trường học & Học tập", "title": "6. My Dream School", "vi": "Ngôi trường mơ ước của em", "colors": ["#3b82f6", "#8b5cf6"], "icon": "school", "desc": "Viết đoạn văn 60–80 từ miêu tả ngôi trường mơ ước của em.", "questions": ["Ngôi trường đó ở đâu và trông như thế nào?", "Trường có những phòng học hay khu vực đặc biệt nào?", "Giáo viên và học sinh ở đó ra sao?", "Em có thể tham gia hoạt động gì ở trường?"], "vocab": ["modern", "swimming pool", "library", "smart board", "friendly", "creative", "join clubs", "green garden", "excited"], "keywords": ["school", "dream", "modern", "big", "classroom", "library", "pool", "teacher", "student", "learn", "study", "club", "like", "love", "because"], "sample": "My dream school is a modern and green school near the sea. It has bright classrooms with smart boards, a huge library, and an indoor swimming pool. There is also a robot teacher to help students learn English and science. All the teachers and students are friendly and creative. In the afternoon, we can join music clubs or play sports in the garden. I would feel very happy studying there every day.", "demoBuggy": "My dream school are very big and modern. It have a swimming pool and a big library. The teacher is very friendly and help student. I want study in this school because it is fun."}, {"id": "favorite_subject", "cat": "Trường học & Học tập", "title": "7. My Favorite Subject", "vi": "Môn học yêu thích của em", "colors": ["#2563eb", "#06b6d4"], "icon": "book", "desc": "Viết đoạn văn 60–80 từ về môn học em yêu thích nhất ở trường.", "questions": ["Môn học yêu thích của em là gì?", "Em có tiết học môn đó mấy lần một tuần?", "Trong giờ học em thường làm những hoạt động gì?", "Vì sao em thích môn học này?"], "vocab": ["English", "Science", "interesting", "useful", "practice speaking", "watch videos", "experiments", "communicate", "future"], "keywords": ["subject", "english", "math", "science", "history", "art", "music", "learn", "teacher", "interesting", "useful", "like", "love", "because"], "sample": "My favorite subject at school is English. I have English lessons four times a week. During the lessons, our teacher teaches us new vocabulary, grammar, and pronunciation through fun games and songs. We also practice speaking in pairs and watch short English videos. I love English because it is very interesting and useful. It helps me read foreign books, listen to international music, and talk with friends from around the world.", "demoBuggy": "my favorite subject are English. I has English four time a week. My teacher are very kind and funny. I like learn English because it is very useful for my future"}, {"id": "school_library", "cat": "Trường học & Học tập", "title": "8. Our School Library", "vi": "Thư viện trường em", "colors": ["#0d9488", "#10b981"], "icon": "library", "desc": "Viết đoạn văn 60–80 từ giới thiệu về thư viện trường em.", "questions": ["Thư viện nằm ở đâu và không gian ra sao?", "Ở đó có những loại sách và thiết bị gì?", "Em thường đến thư viện khi nào và làm gì?", "Vì sao thư viện là nơi bổ ích?"], "vocab": ["quiet", "spacious", "bookshelves", "comic books", "reference books", "librarian", "borrow", "knowledge", "break time"], "keywords": ["library", "school", "book", "read", "quiet", "big", "shelf", "study", "borrow", "friend", "break", "like", "love", "because"], "sample": "Our school library is on the second floor of the main building. It is large, bright, and very quiet. There are many tall bookshelves filled with thousands of books, including science books, storybooks, and English magazines. There are also ten computers for students to search for information. I often go there during break time with my friends to read comic books or borrow novels. I love the library because it brings me useful knowledge.", "demoBuggy": "our school library are on the second floor. It have many book and table. I often goes there at break time to read book. It is very quiet and I very like it"}, {"id": "school_club", "cat": "Trường học & Học tập", "title": "9. My Favorite School Club", "vi": "Câu lạc bộ ở trường em yêu thích", "colors": ["#8b5cf6", "#ec4899"], "icon": "club", "desc": "Viết đoạn văn 60–80 từ kể về câu lạc bộ em tham gia ở trường.", "questions": ["Đó là câu lạc bộ gì và sinh hoạt khi nào?", "Câu lạc bộ có bao nhiêu thành viên?", "Mọi người thường làm gì trong buổi sinh hoạt?", "Câu lạc bộ giúp em phát triển kỹ năng gì?"], "vocab": ["Art Club", "Music Club", "English Club", "members", "creative", "practice", "perform", "confident", "teamwork"], "keywords": ["club", "school", "member", "join", "meet", "friday", "saturday", "practice", "fun", "skill", "friend", "like", "love", "because"], "sample": "I am a member of the English Speaking Club at my school. We meet every Friday afternoon in room 204. There are about twenty-five students in the club, and everyone is friendly and active. During each meeting, we play vocabulary games, sing English songs, and discuss interesting topics like travel or movies. Joining this club helps me become more confident when speaking English. I always look forward to Friday afternoons.", "demoBuggy": "I join the Music Club at my school. We meets on Friday afternoon. There is twenty member in the club. We sing song and plays guitar together. It is very fun"}, {"id": "first_day_school", "cat": "Trường học & Học tập", "title": "10. My First Day at Secondary School", "vi": "Ngày đầu tiên ở trường THCS", "colors": ["#f97316", "#eab308"], "icon": "backpack", "desc": "Viết đoạn văn 60–80 từ kể lại kỷ niệm ngày đầu tiên vào lớp 6.", "questions": ["Ngày hôm đó em cảm thấy thế nào vào buổi sáng?", "Ngôi trường mới và lớp học trông như thế nào?", "Thầy cô và bạn mới của em ra sao?", "Kết thúc ngày học đầu tiên em thấy thế nào?"], "vocab": ["nervous", "excited", "new uniform", "opening ceremony", "classmates", "homeroom teacher", "memorable", "welcoming"], "keywords": ["first", "day", "school", "grade 6", "uniform", "nervous", "excited", "teacher", "friend", "class", "happy", "remember"], "sample": "I still clearly remember my first day at secondary school. In the morning, I wore my new uniform and felt both nervous and excited. My school looked much bigger than my primary school, with a huge playground and green trees. At first, I was shy, but my homeroom teacher was very warm and my new classmates were friendly. We played some ice-breaking games together. It was a wonderful and memorable day for me.", "demoBuggy": "my first day at school are very special. I wear new uniform and feel nervous. My new school have many classroom. The teacher and friend was very kind to me"}, {"id": "tet_holiday", "cat": "Lễ hội & Kỳ nghỉ", "title": "11. My Tet Holiday", "vi": "Kỳ nghỉ Tết của em", "colors": ["#ef4444", "#f59e0b"], "icon": "tet", "desc": "Viết đoạn văn 60–80 từ kể về dịp Tết cổ truyền của gia đình em.", "questions": ["Trước Tết gia đình em chuẩn bị những gì?", "Trong dịp Tết em thường đi đâu và làm gì?", "Em thích món ăn hay phong tục nào nhất?", "Cảm xúc của em về ngày Tết ra sao?"], "vocab": ["clean the house", "peach blossoms", "banh chung", "lucky money", "visit grandparents", "new clothes", "fireworks", "traditional"], "keywords": ["tet", "holiday", "family", "clean", "decorate", "flower", "banh chung", "lucky", "money", "grandparents", "clothes", "happy", "love"], "sample": "Tet is my favorite holiday of the year. Before Tet, my family cleans and decorates our house with colorful flowers and peach blossoms. My mother also cooks delicious traditional food like banh chung. During Tet, I wear new clothes and visit my grandparents to wish them good health. I am always excited to get lucky money from adults and watch fireworks at night. I love Tet because it brings my family closer together.", "demoBuggy": "tet is my favorite holiday. Before Tet, my family clean the house and buy flower. During Tet, I wears new clothes and visit my grandparent. I very like lucky money and banh chung."}, {"id": "summer_vacation", "cat": "Lễ hội & Kỳ nghỉ", "title": "12. My Last Summer Vacation", "vi": "Kỳ nghỉ hè vừa qua của em", "colors": ["#0284c7", "#38bdf8"], "icon": "beach", "desc": "Viết đoạn văn 60–80 từ kể về chuyến đi nghỉ hè đáng nhớ (dùng thì quá khứ đơn).", "questions": ["Em đã đi đâu và đi cùng ai vào mùa hè trước?", "Thời tiết và cảnh đẹp ở đó thế nào?", "Em đã tham gia những hoạt động gì và ăn món gì?", "Em cảm thấy thế nào về chuyến đi?"], "vocab": ["went", "stayed", "beach", "seafood", "swam", "built sandcastles", "took photos", "sunny", "unforgettable"], "keywords": ["summer", "vacation", "holiday", "went", "beach", "sea", "family", "swam", "ate", "seafood", "photo", "happy", "fun", "was", "were"], "sample": "Last summer, my family went to Da Nang Beach for four days. We stayed in a comfortable hotel near the sea. The weather was sunny and cool, and the water was crystal clear. Every morning, I swam in the sea and built sandcastles with my brother. In the evening, we ate delicious fresh seafood and walked along the beach. We took many beautiful photos together. It was an unforgettable summer vacation.", "demoBuggy": "last summer, I go to the beach with my family. The weather is sunny. We swim in the sea and eat many seafood. I take a lot of photo and feel very happy"}, {"id": "mid_autumn", "cat": "Lễ hội & Kỳ nghỉ", "title": "13. Mid-Autumn Festival", "vi": "Tết Trung thu của em", "colors": ["#d97706", "#7c3aed"], "icon": "lantern", "desc": "Viết đoạn văn 60–80 từ miêu tả không khí Tết Trung thu ở nơi em sống.", "questions": ["Tết Trung thu diễn ra vào thời gian nào?", "Đường phố và trẻ em chuẩn bị những gì?", "Có những hoạt động và món ăn đặc trưng nào?", "Vì sao em thích lễ hội này?"], "vocab": ["full moon", "colorful lanterns", "mooncakes", "lion dance", "parade", "gather", "bright", "exciting"], "keywords": ["mid-autumn", "festival", "moon", "lantern", "mooncake", "lion", "dance", "children", "night", "eat", "play", "like", "love"], "sample": "Mid-Autumn Festival is one of the most exciting festivals for children in Vietnam. It takes place on the fifteenth day of the eighth lunar month when the moon is round and bright. On this night, children carry colorful star lanterns and walk around the neighborhood. We also watch lively lion dances and enjoy delicious mooncakes with fresh fruit. I love Mid-Autumn Festival because I can have fun with my friends under the moonlight.", "demoBuggy": "Mid-Autumn Festival are very fun. Children has colorful lantern and watches lion dance. My family eat mooncake and fruit together. I very like this festival because it is exciting"}, {"id": "birthday_party", "cat": "Lễ hội & Kỳ nghỉ", "title": "14. My Best Birthday Party", "vi": "Bữa tiệc sinh nhật đáng nhớ của em", "colors": ["#ec4899", "#f43f5e"], "icon": "cake", "desc": "Viết đoạn văn 60–80 từ kể về bữa tiệc sinh nhật của em.", "questions": ["Sinh nhật em vào ngày nào và tổ chức ở đâu?", "Ai đã đến tham dự bữa tiệc?", "Mọi người đã ăn uống và vui chơi như thế nào?", "Món quà nào làm em thích nhất?"], "vocab": ["celebrated", "balloons", "birthday cake", "candles", "sang", "presents", "invited", "delicious", "joyful"], "keywords": ["birthday", "party", "cake", "friend", "family", "gift", "present", "sing", "eat", "happy", "fun", "candle"], "sample": "Last month, I celebrated my twelfth birthday at home with my family and close friends. My parents decorated the living room with colorful balloons and flowers. My mom made a big chocolate birthday cake with twelve candles. Everyone sang the Happy Birthday song, and I made a wish before blowing out the candles. After that, we ate snacks, played fun games, and opened presents. My best friend gave me an interesting storybook, which made me really happy.", "demoBuggy": "last month is my birthday. I invite my friend to my house. My mother buy a big cake. We sing song, eat cake and play game. My friend give me many gift"}, {"id": "weekend_activity", "cat": "Bản thân & Thói quen", "title": "15. My Favorite Weekend Activities", "vi": "Hoạt động cuối tuần yêu thích của em", "colors": ["#10b981", "#059669"], "icon": "weekend", "desc": "Viết đoạn văn 60–80 từ kể về những việc em thích làm vào cuối tuần.", "questions": ["Em thường thức dậy muộn hơn vào cuối tuần không?", "Buổi sáng và buổi chiều cuối tuần em làm gì?", "Em dành thời gian cho gia đình hay bạn bè thế nào?", "Vì sao em luôn mong chờ cuối tuần?"], "vocab": ["free time", "relax", "hang out", "bookstore", "help with housework", "recharge", "energetic", "hobbies"], "keywords": ["weekend", "saturday", "sunday", "relax", "play", "read", "family", "friend", "cinema", "park", "like", "love", "because"], "sample": "Weekends are my favorite time of the week because I do not have to go to school. On Saturday mornings, I usually help my parents clean the house and water the plants. In the afternoon, I often go to the bookstore or play badminton with my friends in the park. On Sundays, my family enjoys a special lunch together and watches a comedy movie. Weekends help me relax and feel energetic for a new school week.", "demoBuggy": "on weekend, I don't goes to school. On Saturday, I help my mom clean house and plays game. On Sunday, my family go to the park. I like weekend because I can relax"}, {"id": "favorite_sport", "cat": "Sở thích & Thể thao", "title": "16. My Favorite Sport", "vi": "Môn thể thao yêu thích của em", "colors": ["#22c55e", "#16a34a"], "icon": "sport", "desc": "Viết đoạn văn 60–80 từ giới thiệu môn thể thao em yêu thích nhất.", "questions": ["Môn thể thao yêu thích của em là gì?", "Em chơi môn đó khi nào, ở đâu và với ai?", "Cần những dụng cụ gì để chơi môn đó?", "Môn thể thao này mang lại lợi ích gì cho sức khỏe?"], "vocab": ["badminton", "football", "swimming", "racket", "shuttlecock", "keep fit", "healthy", "energetic", "practice"], "keywords": ["sport", "badminton", "football", "swim", "play", "park", "school", "friend", "healthy", "strong", "fit", "like", "love", "because"], "sample": "My favorite sport is badminton. I usually play it with my father or my best friend every afternoon in the park near my house. To play badminton, we only need two rackets and a shuttlecock, so it is very easy to practice. Playing badminton helps me stay healthy, grow taller, and feel full of energy after studying hard. Whenever I play this sport, I feel very happy and relaxed.", "demoBuggy": "my favorite sport are football. I plays football with my friend every afternoon at school. Playing football help me strong and healthy. I very like football because it is fun"}, {"id": "favorite_hobby", "cat": "Sở thích & Thể thao", "title": "17. My Favorite Hobby", "vi": "Sở thích cá nhân của em", "colors": ["#a855f7", "#6366f1"], "icon": "hobby", "desc": "Viết đoạn văn 60–80 từ kể về sở thích lúc rảnh rỗi của em.", "questions": ["Sở thích của em là gì (đọc sách, vẽ tranh, làm mô hình...)?", "Em bắt đầu sở thích này từ khi nào?", "Em thường thực hiện sở thích đó vào lúc nào?", "Sở thích đó giúp ích gì cho em?"], "vocab": ["reading books", "drawing", "collecting", "free time", "creative", "imagination", "relaxing", "skill"], "keywords": ["hobby", "free time", "read", "draw", "paint", "music", "book", "picture", "creative", "relax", "like", "love", "because"], "sample": "My favorite hobby is drawing pictures. I started this hobby when I was seven years old, and my art teacher always encourages me. In my free time, I often draw landscapes, cute animals, and cartoon characters using colored pencils. Sometimes I give my paintings to my parents and friends as birthday gifts. I love drawing because it helps me relax and express my creativity.", "demoBuggy": "my hobby are reading book. I reads book every evening before sleep. Reading book help me learn many new word. I like read comic book and science book"}, {"id": "favorite_food", "cat": "Sở thích & Thể thao", "title": "18. My Favorite Food", "vi": "Món ăn yêu thích của em", "colors": ["#f97316", "#ef4444"], "icon": "food", "desc": "Viết đoạn văn 60–80 từ giới thiệu một món ăn Việt Nam hoặc quốc tế em thích nhất.", "questions": ["Món ăn yêu thích của em là gì?", "Món đó được làm từ những nguyên liệu chính nào?", "Hương vị của món ăn ra sao?", "Em thường ăn món đó vào lúc nào và với ai?"], "vocab": ["Pho", "spring rolls", "delicious", "noodles", "beef", "herbs", "aromatic", "breakfast", "traditional"], "keywords": ["food", "eat", "pho", "noodle", "rice", "pizza", "delicious", "tasty", "cook", "mother", "breakfast", "like", "love", "because"], "sample": "My favorite food is Pho, a famous traditional dish in Vietnam. It is made from soft rice noodles, tender slices of beef or chicken, green onions, and hot aromatic broth. People often eat Pho with fresh herbs, lime, and a little chili. My family usually goes to a small restaurant near our house to eat Pho for Sunday breakfast. I love Pho because it is warm, healthy, and super delicious.", "demoBuggy": "my favorite food are Pho. It have noodle, beef and vegetable. My family often eats Pho in the morning. It is very delicious and I very like it"}, {"id": "favorite_pet", "cat": "Sở thích & Thể thao", "title": "19. My Cute Pet", "vi": "Thú cưng đáng yêu của em", "colors": ["#eab308", "#f97316"], "icon": "pet", "desc": "Viết đoạn văn 60–80 từ miêu tả một con vật nuôi của gia đình em.", "questions": ["Thú cưng của em là con gì và tên gì?", "Ngoại hình và bộ lông của nó ra sao?", "Nó thích ăn gì và làm trò gì?", "Em chăm sóc nó như thế nào?"], "vocab": ["puppy", "kitten", "fluffy fur", "playful", "wag its tail", "feed", "take a walk", "loyal", "adorable"], "keywords": ["pet", "dog", "cat", "name", "cute", "fur", "eye", "eat", "play", "feed", "walk", "love", "like", "because"], "sample": "I have a cute pet dog named Milo. He is two years old with soft golden fur, big round eyes, and a short tail. Milo is very smart, playful, and friendly to everyone in my family. Every afternoon, I feed him and take him for a walk in the park. He loves chasing a small rubber ball and wagging his tail when I come home from school. I love Milo because he is like a little brother to me.", "demoBuggy": "I has a cute cat. Its name are Mimi. It have white fur and blue eye. Mimi like eat fish and sleep on the sofa. I love Mimi very much"}, {"id": "favorite_movie_book", "cat": "Sở thích & Thể thao", "title": "20. My Favorite Book or Movie", "vi": "Cuốn sách hoặc bộ phim yêu thích", "colors": ["#6366f1", "#ec4899"], "icon": "movie", "desc": "Viết đoạn văn 60–80 từ giới thiệu một cuốn truyện hoặc bộ phim em yêu thích.", "questions": ["Tên cuốn sách hoặc bộ phim đó là gì?", "Nhân vật chính là ai và câu chuyện nói về điều gì?", "Em xem/đọc nó khi nào và cùng ai?", "Bài học hay điều thú vị em rút ra là gì?"], "vocab": ["Doraemon", "adventure", "magical", "character", "helpful", "exciting", "friendship", "recommend"], "keywords": ["book", "movie", "film", "story", "character", "doraemon", "read", "watch", "funny", "interesting", "friend", "like", "love", "because"], "sample": "My favorite comic book is Doraemon. The story is about a robotic cat from the future who travels back in time to help a clumsy boy named Nobita. Doraemon has a magic pocket full of amazing gadgets that take Nobita and his friends on exciting adventures. I often read Doraemon in my free time after finishing my homework. I love this book because it is funny and teaches me about true friendship.", "demoBuggy": "my favorite movie are Doraemon. Doraemon is a robot cat from the future. He have a magic pocket and help Nobita. I watch this movie with my brother on sunday. It is very funny"}, {"id": "my_hometown", "cat": "Quê hương & Du lịch", "title": "21. My Hometown", "vi": "Quê hương của em", "colors": ["#16a34a", "#0ea5e9"], "icon": "village", "desc": "Viết đoạn văn 60–80 từ giới thiệu về quê hương hoặc thành phố nơi em sống.", "questions": ["Quê hương em ở đâu (miền quê yên bình hay thành phố nhộn nhịp)?", "Cảnh vật và thời tiết ở đó thế nào?", "Con người ở quê em ra sao?", "Có đặc sản hoặc địa điểm nổi tiếng nào?"], "vocab": ["peaceful", "rice fields", "friendly", "hospitable", "fresh air", "traditional", "famous for", "proud of"], "keywords": ["hometown", "village", "city", "live", "peaceful", "beautiful", "people", "friendly", "food", "air", "like", "love", "because"], "sample": "My hometown is a peaceful village in the countryside of northern Vietnam. It is famous for green rice fields, a winding river, and ancient pagodas. The air here is very fresh and cool, especially in the early morning. People in my hometown are friendly, hard-working, and always ready to help visitors. Whenever I visit my hometown, I enjoy eating fresh fruit and flying kites. I am always proud of my hometown.", "demoBuggy": "my hometown are a small village. It have many green tree and a big river. The people is very friendly and kind. The air are fresh. I very love my hometown"}, {"id": "famous_landmark", "cat": "Quê hương & Du lịch", "title": "22. A Famous Landmark in Vietnam", "vi": "Một danh lam thắng cảnh nổi tiếng ở Việt Nam", "colors": ["#0284c7", "#14b8a6"], "icon": "landmark", "desc": "Viết đoạn văn 60–80 từ giới thiệu một địa danh nổi tiếng ở Việt Nam (Vịnh Hạ Long, Hồ Gươm, Hội An...).", "questions": ["Địa danh đó tên là gì và nằm ở tỉnh/thành phố nào?", "Cảnh đẹp ở đó có gì đặc biệt?", "Du khách thường làm gì khi đến đây?", "Vì sao mọi người nên đến thăm nơi này?"], "vocab": ["Ha Long Bay", "Hoan Kiem Lake", "natural wonder", "limestone islands", "tourists", "boat trip", "historic", "breathtaking"], "keywords": ["vietnam", "famous", "place", "bay", "lake", "city", "tourist", "visit", "beautiful", "photo", "boat", "like", "love", "because"], "sample": "Ha Long Bay is one of the most famous natural wonders in Vietnam. It is located in Quang Ninh Province in the north of the country. The bay has thousands of magnificent limestone islands rising from emerald green water. Every year, millions of tourists visit Ha Long Bay to take boat trips, explore mysterious caves, and eat fresh seafood. I hope to visit this amazing place again with my family.", "demoBuggy": "Hoan Kiem Lake are a famous place in Ha Noi. It have clean water and many big tree around. Many tourist comes here to walk and take photo. It is very beautiful"}, {"id": "dream_travel", "cat": "Quê hương & Du lịch", "title": "23. A Place I Want to Visit", "vi": "Một nơi em muốn đến tham quan trong tương lai", "colors": ["#6366f1", "#3b82f6"], "icon": "plane", "desc": "Viết đoạn văn 60–80 từ kể về một thành phố hoặc quốc gia em mơ ước được đặt chân tới.", "questions": ["Nơi em muốn đến là đâu?", "Nơi đó nổi tiếng về điều gì?", "Em muốn làm những hoạt động gì ở đó?", "Em muốn đi cùng ai và vào dịp nào?"], "vocab": ["Da Lat", "Japan", "cool weather", "flower gardens", "explore", "local food", "sightseeing", "hope"], "keywords": ["visit", "travel", "place", "city", "country", "want", "hope", "beautiful", "famous", "food", "family", "see", "because"], "sample": "In the future, I really want to visit Da Lat City with my family. Da Lat is famous for its cool weather all year round, pine forests, and colorful flower gardens. When I go there, I want to visit Xuan Huong Lake, take photos at the flower park, and try delicious street food at the night market. I think Da Lat is a wonderful place to relax and enjoy nature.", "demoBuggy": "I want visit Da Lat in the future. Da Lat have cool weather and many flower. I will goes there with my family and take many photo. It is very beautiful"}, {"id": "favorite_season", "cat": "Quê hương & Du lịch", "title": "24. My Favorite Season", "vi": "Mùa yêu thích trong năm của em", "colors": ["#f59e0b", "#10b981"], "icon": "season", "desc": "Viết đoạn văn 60–80 từ miêu tả mùa em thích nhất trong năm.", "questions": ["Mùa yêu thích của em là mùa nào?", "Thời tiết và cây cối vào mùa đó thay đổi ra sao?", "Em thường mặc trang phục gì và làm hoạt động gì?", "Vì sao em thích mùa này nhất?"], "vocab": ["autumn", "spring", "cool breeze", "golden leaves", "comfortable", "fly kites", "go for a walk", "pleasant"], "keywords": ["season", "spring", "summer", "autumn", "fall", "winter", "weather", "cool", "warm", "tree", "sky", "like", "love", "because"], "sample": "My favorite season of the year is autumn. In autumn, the weather is cool, dry, and very pleasant, not too hot like summer and not too cold like winter. The sky is high and blue, and the leaves turn yellow and fall gently on the streets. I often wear a light sweater and ride my bike around the lake with my friends. I love autumn because it makes me feel comfortable and peaceful.", "demoBuggy": "my favorite season are autumn. The weather in autumn is cool and sunny. The tree have yellow leaf. I like walk in the park in autumn because it is very nice"}, {"id": "city_vs_country", "cat": "Quê hương & Du lịch", "title": "25. Life in the Countryside", "vi": "Cuộc sống ở vùng nông thôn", "colors": ["#22c55e", "#84cc16"], "icon": "nature", "desc": "Viết đoạn văn 60–80 từ nêu cảm nhận của em về cuộc sống ở nông thôn.", "questions": ["Khung cảnh và bầu không khí ở nông thôn thế nào?", "Trẻ em ở nông thôn thường chơi những trò gì?", "Cuộc sống ở đây có điểm gì khác so với thành phố?", "Em có thích sống hoặc nghỉ ngơi ở nông thôn không?"], "vocab": ["quiet", "peaceful", "clean air", "green fields", "fly kites", "less traffic", "healthy", "nature"], "keywords": ["countryside", "village", "quiet", "peaceful", "air", "clean", "tree", "field", "city", "people", "like", "love", "because"], "sample": "Life in the countryside is very peaceful and close to nature. Unlike the noisy city, the countryside has clean air, green rice fields, and very little traffic. In the afternoon, children often fly kites on the fields or swim in the river. The local people are simple, kind, and live happily together. I love spending my holidays in the countryside because it helps me stay away from screens and enjoy fresh nature.", "demoBuggy": "life in the countryside are very quiet. There is many tree and fresh air. People in the countryside is very friendly. I like go to the countryside on summer holiday"}, {"id": "protect_environment", "cat": "Môi trường & Tương lai", "title": "26. How to Protect the Environment", "vi": "Cách bảo vệ môi trường xanh", "colors": ["#16a34a", "#0d9488"], "icon": "earth", "desc": "Viết đoạn văn 60–80 từ nêu những việc học sinh có thể làm để bảo vệ môi trường.", "questions": ["Vì sao chúng ta cần bảo vệ môi trường?", "Ở trường và ở nhà em làm gì để giảm rác thải?", "Em và các bạn có trồng cây hay tái chế không?", "Hành động nhỏ mang lại ý nghĩa gì?"], "vocab": ["plant trees", "recycle", "reuse", "plastic bags", "save electricity", "rubbish", "green planet", "protect"], "keywords": ["environment", "green", "tree", "plant", "recycle", "plastic", "clean", "water", "save", "earth", "should", "must", "because"], "sample": "Protecting the environment is very important for our future. As students, we can do many simple things every day to keep our planet green. First, we should put rubbish in the right bins and reduce the use of plastic bags. Second, we can recycle paper, bottles, and cans. At home, I always turn off the lights and fans when leaving a room to save electricity. Small actions can make a big difference.", "demoBuggy": "we should protect the environment. We can plant more tree and doesn't throw rubbish on the street. At home, I turns off the light to save electricity. It is very good"}, {"id": "future_robot", "cat": "Môi trường & Tương lai", "title": "27. My Future Robot", "vi": "Người máy trong tương lai của em", "colors": ["#4f46e5", "#06b6d4"], "icon": "robot", "desc": "Viết đoạn văn 60–80 từ miêu tả một chú robot thông minh em muốn sở hữu trong tương lai.", "questions": ["Chú robot của em tên gì và trông như thế nào?", "Nó có thể làm những công việc nhà gì?", "Nó giúp em học tập hay giải trí ra sao?", "Vì sao em muốn có một người bạn robot như vậy?"], "vocab": ["smart robot", "do housework", "cook meals", "speak English", "helpful", "intelligent", "future", "friend"], "keywords": ["robot", "future", "smart", "help", "housework", "clean", "cook", "study", "english", "play", "want", "like", "because"], "sample": "In the future, I want to have a smart home robot named Robo. It will look cute with a friendly face and two strong arms. Robo will help my parents do all the housework like cleaning the floor, washing dishes, and cooking healthy meals. It will also speak English with me every evening and help me solve difficult math problems. Having Robo will save my family a lot of time and make life easier.", "demoBuggy": "in the future I want a robot. My robot will is very smart. It can cleans the house and cook dinner for my family. It also help me do homework"}, {"id": "healthy_lifestyle", "cat": "Môi trường & Tương lai", "title": "28. How to Stay Healthy", "vi": "Bí quyết sống khỏe mạnh", "colors": ["#10b981", "#3b82f6"], "icon": "health", "desc": "Viết đoạn văn 60–80 từ chia sẻ những thói quen tốt để giữ gìn sức khỏe.", "questions": ["Chúng ta nên ăn uống như thế nào để khỏe mạnh?", "Em tập thể dục bao nhiêu lần một tuần?", "Những thói quen nào nên tránh (thức khuya, đồ ăn nhanh)?", "Sức khỏe tốt giúp ích gì cho việc học?"], "vocab": ["healthy food", "vegetables", "drink water", "do exercise", "fast food", "sleep early", "energetic", "avoid"], "keywords": ["healthy", "health", "eat", "vegetable", "fruit", "water", "exercise", "sport", "sleep", "fast food", "good", "because"], "sample": "Having a healthy lifestyle is very important for students. To stay healthy, I eat a lot of fresh vegetables, fruit, and fish, and I avoid eating too much fast food or drinking soft drinks. I also drink enough water every day and play badminton for thirty minutes every afternoon. Besides, I always go to bed before ten o'clock so I can wake up fresh. Good health helps me study better at school.", "demoBuggy": "to stay healthy, we should eats many vegetable and fruit. We shouldn't eat fast food. Every day, I do exercise and drinks much water. Going to bed early are also good"}, {"id": "favorite_season_weather", "cat": "Cuộc sống & Môi trường", "title": "29. A Rainy Day", "vi": "Một ngày mưa ở thành phố", "colors": ["#475569", "#0284c7"], "icon": "rain", "desc": "Viết đoạn văn 60–80 từ miêu tả khung cảnh và hoạt động của em vào một ngày mưa.", "questions": ["Bầu trời và thời tiết vào ngày mưa ra sao?", "Đường phố và mọi người trông như thế nào?", "Em thường làm gì ở nhà khi trời mưa?", "Cảm giác của em vào những ngày mưa như thế nào?"], "vocab": ["rainy", "grey clouds", "raincoats", "umbrellas", "cozy", "hot tea", "listen to music", "cool"], "keywords": ["rain", "rainy", "weather", "sky", "umbrella", "home", "read", "music", "tea", "cool", "like", "feel"], "sample": "Today is a cool rainy day in my city. In the morning, dark grey clouds covered the sky and it started to rain heavily. People on the streets wore colorful raincoats and carried umbrellas. Because I stayed at home, I sat near the window, listened to soft music, and read my favorite novel. My mother also made hot ginger tea for the whole family. I feel very cozy and relaxed on rainy days.", "demoBuggy": "today are a rainy day. The sky have many grey cloud. People wear raincoat on the street. I stay at home, read book and listens to music. It is very cool"}, {"id": "future_dream_job", "cat": "Môi trường & Tương lai", "title": "30. My Dream Job in the Future", "vi": "Nghề nghiệp mơ ước trong tương lai", "colors": ["#2563eb", "#f59e0b"], "icon": "career", "desc": "Viết đoạn văn 60–80 từ viết về công việc em mơ ước làm khi lớn lên.", "questions": ["Nghề nghiệp mơ ước của em là gì?", "Công việc đó làm những nhiệm vụ gì?", "Em cần học giỏi những môn nào để đạt được ước mơ?", "Vì sao em yêu thích công việc này?"], "vocab": ["teacher", "doctor", "programmer", "help people", "study hard", "knowledge", "creative", "dream"], "keywords": ["job", "future", "dream", "want", "become", "teacher", "doctor", "engineer", "help", "people", "study", "hard", "because"], "sample": "In the future, I want to become an English teacher. I love teaching because I enjoy sharing knowledge and helping children learn new things. As a teacher, I will create fun lessons with games and songs so my students will never feel bored. To make my dream come true, I am studying English very hard at school and reading many English books. I hope I will become a good and kind teacher one day.", "demoBuggy": "in the future, I want become a doctor. A doctor can helps sick people and save life. I must study hard at school to get good mark. I very like this job"}];
+
+    let currentCategory = "Tất cả";
+    let filteredTopics = [...topics];
+    let sampleVisible = true;
+
+    // Tạo SVG minh họa riêng cho từng chủ đề
+    function renderBannerSVG(t) {
+      const [c1, c2] = t.colors;
+      const icons = {
+        park: `<circle cx="490" cy="42" r="18" fill="#fde047" opacity="0.9"/><path d="M0,125 Q150,95 300,120 T600,115 L600,160 L0,160 Z" fill="#15803d" opacity="0.5"/><circle cx="460" cy="95" r="26" fill="#22c55e"/><rect x="456" y="110" width="8" height="25" fill="#78350f"/><circle cx="515" cy="102" r="20" fill="#4ade80"/><rect x="512" y="115" width="6" height="20" fill="#78350f"/>`,
+        friends: `<circle cx="465" cy="72" r="16" fill="#fff" opacity="0.9"/><path d="M442,125 C442,102 488,102 488,125" fill="#fff" opacity="0.9"/><circle cx="515" cy="76" r="15" fill="#fde047" opacity="0.9"/><path d="M494,125 C494,104 536,104 536,125" fill="#fde047" opacity="0.9"/>`,
+        family: `<polygon points="490,42 440,80 540,80" fill="#fff" opacity="0.9"/><rect x="452" y="80" width="76" height="50" rx="4" fill="#fff" opacity="0.85"/><path d="M490,95 C484,88 474,94 490,108 C506,94 496,88 490,95 Z" fill="#ef4444"/>`,
+        house: `<polygon points="485,38 425,82 545,82" fill="#fde047"/><rect x="440" y="82" width="90" height="52" rx="6" fill="#fff" opacity="0.92"/><rect x="475" y="102" width="20" height="32" fill="${c1}"/><circle cx="512" cy="102" r="9" fill="#38bdf8"/>`,
+        clock: `<circle cx="490" cy="80" r="42" fill="#fff" opacity="0.92"/><circle cx="490" cy="80" r="35" fill="none" stroke="${c1}" stroke-width="3"/><line x1="490" y1="80" x2="490" y2="56" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/><line x1="490" y1="80" x2="510" y2="88" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>`,
+        school: `<rect x="435" y="65" width="110" height="65" rx="6" fill="#fff" opacity="0.92"/><polygon points="490,35 425,65 555,65" fill="#fde047"/><rect x="480" y="98" width="20" height="32" fill="${c1}"/><circle cx="490" cy="52" r="7" fill="${c1}"/>`,
+        book: `<path d="M435,55 Q462,48 490,60 Q518,48 545,55 L545,120 Q518,112 490,124 Q462,112 435,120 Z" fill="#fff" opacity="0.95"/><line x1="490" y1="60" x2="490" y2="124" stroke="${c1}" stroke-width="2.5"/>`,
+        library: `<rect x="440" y="42" width="100" height="86" rx="6" fill="#fff" opacity="0.9"/><rect x="452" y="55" width="14" height="28" fill="#ef4444"/><rect x="470" y="55" width="14" height="28" fill="#3b82f6"/><rect x="488" y="55" width="14" height="28" fill="#f59e0b"/><rect x="506" y="55" width="20" height="28" fill="#10b981"/><line x1="448" y1="86" x2="532" y2="86" stroke="#64748b" stroke-width="3"/>`,
+        club: `<circle cx="490" cy="80" r="38" fill="#fff" opacity="0.2"/><path d="M475,98 L475,58 L515,50 L515,90" fill="none" stroke="#fff" stroke-width="4"/><circle cx="467" cy="98" r="9" fill="#fde047"/><circle cx="507" cy="90" r="9" fill="#fde047"/>`,
+        backpack: `<rect x="455" y="48" width="70" height="82" rx="18" fill="#fff" opacity="0.92"/><rect x="468" y="84" width="44" height="32" rx="8" fill="${c1}" opacity="0.8"/><path d="M475,48 C475,34 505,34 505,48" fill="none" stroke="#fde047" stroke-width="5"/>`,
+        tet: `<circle cx="490" cy="80" r="40" fill="#fde047" opacity="0.25"/><circle cx="475" cy="68" r="10" fill="#f43f5e"/><circle cx="505" cy="65" r="9" fill="#fb7185"/><circle cx="490" cy="88" r="11" fill="#f43f5e"/><circle cx="490" cy="88" r="3" fill="#fde047"/>`,
+        beach: `<circle cx="515" cy="45" r="18" fill="#fde047"/><path d="M0,115 Q150,100 300,115 T600,110 L600,160 L0,160 Z" fill="#fef08a"/><path d="M0,102 Q150,92 300,104 T600,98 L600,122 L0,122 Z" fill="#38bdf8" opacity="0.7"/>`,
+        lantern: `<circle cx="490" cy="80" r="36" fill="#fde047" opacity="0.95"/><polygon points="490,36 502,68 536,68 508,88 518,120 490,100 462,120 472,88 444,68 478,68" fill="#ef4444"/>`,
+        cake: `<rect x="450" y="86" width="80" height="40" rx="6" fill="#fff" opacity="0.95"/><rect x="462" y="64" width="56" height="24" rx="5" fill="#fde047"/><line x1="490" y1="46" x2="490" y2="64" stroke="#fff" stroke-width="4"/><circle cx="490" cy="41" r="5" fill="#f97316"/>`,
+        weekend: `<circle cx="490" cy="80" r="38" fill="#fff" opacity="0.9"/><path d="M474,76 Q480,68 486,76 M494,76 Q500,68 506,76" fill="none" stroke="#0f172a" stroke-width="3"/><path d="M474,90 Q490,106 506,90" fill="none" stroke="${c1}" stroke-width="3.5" stroke-linecap="round"/>`,
+        sport: `<circle cx="490" cy="80" r="36" fill="#fff" opacity="0.95"/><polygon points="490,62 505,73 499,91 481,91 475,73" fill="#0f172a"/>`,
+        hobby: `<ellipse cx="490" cy="82" rx="44" ry="32" fill="#fff" opacity="0.95"/><circle cx="472" cy="74" r="6" fill="#ef4444"/><circle cx="492" cy="68" r="6" fill="#3b82f6"/><circle cx="510" cy="78" r="6" fill="#eab308"/><circle cx="484" cy="94" r="6" fill="#22c55e"/>`,
+        food: `<path d="M445,82 C445,116 535,116 535,82 Z" fill="#fff" opacity="0.95"/><path d="M458,72 Q465,58 472,72 M485,70 Q492,55 499,70 M510,72 Q517,58 524,72" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>`,
+        pet: `<circle cx="490" cy="90" r="20" fill="#fff" opacity="0.95"/><circle cx="466" cy="68" r="9" fill="#fff" opacity="0.95"/><circle cx="482" cy="58" r="9" fill="#fff" opacity="0.95"/><circle cx="500" cy="58" r="9" fill="#fff" opacity="0.95"/><circle cx="515" cy="68" r="9" fill="#fff" opacity="0.95"/>`,
+        movie: `<rect x="442" y="50" width="96" height="62" rx="8" fill="#fff" opacity="0.92"/><polygon points="482,68 482,94 506,81" fill="${c1}"/>`,
+        village: `<path d="M0,120 Q200,85 400,115 T600,105 L600,160 L0,160 Z" fill="#fde047" opacity="0.45"/><polygon points="485,55 450,85 520,85" fill="#fff"/><rect x="460" y="85" width="50" height="35" fill="#fff" opacity="0.9"/>`,
+        landmark: `<path d="M430,110 Q460,65 490,110 Q520,75 550,110 Z" fill="#fff" opacity="0.9"/><path d="M0,115 Q150,105 300,115 T600,112 L600,160 L0,160 Z" fill="#38bdf8" opacity="0.6"/>`,
+        plane: `<path d="M440,88 L535,62 L515,92 L538,104 L518,108 L496,96 L468,110 L474,92 Z" fill="#fff" opacity="0.95"/>`,
+        season: `<circle cx="490" cy="80" r="36" fill="#fde047" opacity="0.3"/><path d="M490,48 C515,65 515,95 490,112 C465,95 465,65 490,48 Z" fill="#fff" opacity="0.92"/>`,
+        nature: `<circle cx="470" cy="88" r="24" fill="#fff" opacity="0.9"/><circle cx="508" cy="92" r="20" fill="#fde047" opacity="0.9"/><rect x="467" y="105" width="6" height="22" fill="#fff"/>`,
+        earth: `<circle cx="490" cy="80" r="38" fill="#38bdf8" stroke="#fff" stroke-width="3"/><path d="M472,62 Q488,58 495,72 Q485,88 470,82 Z M502,84 Q516,82 514,98 Q498,102 496,90 Z" fill="#4ade80"/>`,
+        robot: `<rect x="456" y="54" width="68" height="54" rx="12" fill="#fff" opacity="0.95"/><circle cx="476" cy="78" r="7" fill="${c1}"/><circle cx="504" cy="78" r="7" fill="${c1}"/><line x1="490" y1="38" x2="490" y2="54" stroke="#fde047" stroke-width="4"/><circle cx="490" cy="35" r="5" fill="#fde047"/>`,
+        health: `<path d="M490,114 C450,86 452,54 476,54 C486,54 490,62 490,62 C490,62 494,54 504,54 C528,54 530,86 490,114 Z" fill="#fff" opacity="0.95"/>`,
+        rain: `<path d="M460,84 A18,18 0 0,1 476,56 A22,22 0 0,1 516,64 A16,16 0 0,1 520,84 Z" fill="#fff" opacity="0.95"/><line x1="472" y1="94" x2="466" y2="112" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/><line x1="492" y1="94" x2="486" y2="112" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/><line x1="510" y1="94" x2="504" y2="112" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>`,
+        career: `<polygon points="490,46 538,68 490,90 442,68" fill="#fff" opacity="0.95"/><path d="M464,80 L464,102 Q490,114 516,102 L516,80" fill="none" stroke="#fde047" stroke-width="4"/>`
+      };
+
+      const art = icons[t.icon] || icons.book;
+      return `
+        <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad_${t.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="150" fill="url(#grad_${t.id})" />
+          <circle cx="560" cy="20" r="65" fill="#ffffff" opacity="0.08" />
+          <circle cx="40" cy="140" r="55" fill="#ffffff" opacity="0.08" />
+          ${art}
+          <rect x="22" y="20" width="135" height="24" rx="12" fill="rgba(15,23,42,0.28)" />
+          <text x="34" y="36" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">GRADE 6 WRITING</text>
+          <text x="22" y="76" fill="#ffffff" font-size="21" font-weight="800" font-family="Segoe UI, sans-serif">${t.title}</text>
+          <text x="22" y="103" fill="#f8fafc" font-size="14" font-weight="500" opacity="0.95" font-family="Segoe UI, sans-serif">${t.vi} • 60–80 từ</text>
+          <rect x="22" y="118" width="92" height="4" rx="2" fill="#fde047" />
+        </svg>
+      `;
+    }
+
+    function initFilters() {
+      const categories = ["Tất cả", ...new Set(topics.map(t => t.cat))];
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = categories.map(cat => `
+        <button class="cat-pill ${cat === currentCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
+          ${cat} ${cat === 'Tất cả' ? '(' + topics.length + ')' : ''}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      filteredTopics = cat === "Tất cả" ? [...topics] : topics.filter(t => t.cat === cat);
+      initFilters();
+      populateSelect();
+      loadTopic();
+    }
+
+    function populateSelect() {
+      const sel = document.getElementById("topicSelect");
+      sel.innerHTML = filteredTopics.map((t, idx) => `
+        <option value="${idx}">${t.title} (${t.vi})</option>
+      `).join("");
+    }
+
+    function getCurrentTopic() {
+      const idx = parseInt(document.getElementById("topicSelect").value || "0", 10);
+      return filteredTopics[idx] || filteredTopics[0];
+    }
+
+    function prevTopic() {
+      const sel = document.getElementById("topicSelect");
+      sel.value = (parseInt(sel.value, 10) - 1 + filteredTopics.length) % filteredTopics.length;
+      loadTopic();
+    }
+
+    function nextTopic() {
+      const sel = document.getElementById("topicSelect");
+      sel.value = (parseInt(sel.value, 10) + 1) % filteredTopics.length;
+      loadTopic();
+    }
+
+    function loadTopic() {
+      const t = getCurrentTopic();
+      document.getElementById("topicCatBadge").textContent = `NHÓM: ${t.cat.toUpperCase()}`;
+      document.getElementById("topicBanner").innerHTML = renderBannerSVG(t);
+      document.getElementById("promptBox").innerHTML = `
+        <strong>Yêu cầu đề bài:</strong>
+        <p style="margin:4px 0 6px;">${t.desc}</p>
+        <ul>${t.questions.map(q => `<li>${q}</li>`).join("")}</ul>
+      `;
+      document.getElementById("vocabList").innerHTML = t.vocab.map(v => `<span class="vocab-tag">${v}</span>`).join("");
+      document.getElementById("sampleText").textContent = t.sample;
+      document.getElementById("resultSection").style.display = "none";
+    }
+
+    function toggleSample() {
+      sampleVisible = !sampleVisible;
+      document.getElementById("sampleText").style.display = sampleVisible ? "block" : "none";
+      document.getElementById("toggleSampleBtn").textContent = sampleVisible ? "Ẩn bài mẫu" : "Hiện bài mẫu";
+    }
+
+    const essayInput = document.getElementById("studentEssay");
+    essayInput.addEventListener("input", updateWordCount);
+
+    function getWords(text) {
+      return text.trim().split(/\s+/).filter(w => w.replace(/[^a-zA-Z0-9'-]/g, "").length > 0);
+    }
+
+    function updateWordCount() {
+      const words = getWords(essayInput.value);
+      const count = words.length;
+      document.getElementById("wordCount").textContent = count;
+      const status = document.getElementById("lengthStatus");
+      if (count === 0) {
+        status.textContent = "Chưa có nội dung";
+        status.style.color = "#64748b";
+      } else if (count < 55) {
+        status.textContent = `Thiếu khoảng ${60 - count} từ so với yêu cầu`;
+        status.style.color = "#d97706";
+      } else if (count <= 90) {
+        status.textContent = "Độ dài đạt chuẩn (60–80 từ)";
+        status.style.color = "#16a34a";
+      } else {
+        status.textContent = "Hơi dài hơn mức 80 từ một chút";
+        status.style.color = "#2563eb";
+      }
+    }
+
+    function fillDemoEssay() {
+      const t = getCurrentTopic();
+      essayInput.value = t.demoBuggy;
+      updateWordCount();
+    }
+
+    function clearEssay() {
+      essayInput.value = "";
+      updateWordCount();
+      document.getElementById("resultSection").style.display = "none";
+    }
+
+    function evaluateEssay() {
+      const rawText = essayInput.value.trim();
+      if (!rawText) {
+        alert("Vui lòng nhập bài viết của học sinh trước khi chấm điểm!");
+        return;
+      }
+
+      const topic = getCurrentTopic();
+      const words = getWords(rawText);
+      const wordCount = words.length;
+      const lowerText = rawText.toLowerCase();
+
+      const goodNotes = [];
+      const badNotes = [];
+      const improveNotes = [];
+
+      let badPenalty = 0;
+      let improvePenalty = 0;
+
+      // 1. Kiểm tra độ dài
+      if (wordCount >= 55 && wordCount <= 90) {
+        goodNotes.push(`Độ dài bài viết đạt chuẩn yêu cầu (${wordCount} từ, mục tiêu 60–80 từ).`);
+      } else if (wordCount < 55) {
+        const diff = 60 - wordCount;
+        badPenalty += Math.min(25, Math.round(diff * 0.7));
+        badNotes.push(`Bài viết còn ngắn (${wordCount} từ), thiếu khoảng ${diff} từ nên chưa khai thác đủ 4 ý gợi ý.`);
+      } else {
+        improvePenalty += 5;
+        improveNotes.push(`Bài viết hơi dài (${wordCount} từ), có thể cô đọng lại cho sát khung 60–80 từ.`);
+      }
+
+      // 2. Kiểm tra bám sát chủ đề
+      const matchedKeywords = topic.keywords.filter(kw => lowerText.includes(kw));
+      if (matchedKeywords.length >= 5) {
+        goodNotes.push(`Bám sát chủ đề "${topic.title}", sử dụng đúng nhóm từ vựng trọng tâm (${matchedKeywords.slice(0, 6).join(", ")}).`);
+      } else if (matchedKeywords.length >= 2) {
+        goodNotes.push(`Có đề cập đến chủ đề nhưng từ vựng chủ đề còn hạn chế.`);
+        improvePenalty += 8;
+        improveNotes.push(`Nên bổ sung thêm từ vựng gợi ý của chủ đề như: ${topic.vocab.slice(0, 4).join(", ")}.`);
+      } else {
+        badPenalty += 25;
+        badNotes.push(`Nội dung chưa bám sát chủ đề "${topic.title}", thiếu các từ khóa cốt lõi.`);
+      }
+
+      // 3. Kiểm tra lỗi ngữ pháp phổ biến lớp 6
+      const grammarChecks = [
+        { regex: /\b(place|school|park|library|house|it|he|she|holiday|subject|club|day|festival|party|sport|hobby|food|movie|hometown|season|life|robot)\s+are\b/i, msg: "Lỗi chia động từ 'to be': chủ ngữ số ít đi với 'is', không dùng 'are'.", pen: 7 },
+        { regex: /\bthere\s+is\s+(many|two|three|four|five|ten|twenty|lots of|a lot of)\b/i, msg: "Lỗi cấu trúc 'There is/There are': danh từ số nhiều phải dùng 'There are'.", pen: 7 },
+        { regex: /\b(it|he|she|my family|my mother|my father|my sister|my school|my hometown|the sky|doraemon)\s+have\b/i, msg: "Lỗi chia động từ 'have': chủ ngữ số ít phải dùng 'has'.", pen: 7 },
+        { regex: /\bi\s+(goes|wears|likes|plays|has|is|gets|reads|drinks|turns)\b/i, msg: "Lỗi chia động từ với ngôi 'I': không thêm -s/-es sau 'I' (dùng 'I go', 'I wear', 'I have').", pen: 7 },
+        { regex: /\b(he|she|it|my father|my mother|my friend|my brother|my sister)\s+(go|play|eat|watch|help|give|make|clean|sing)\b/i, msg: "Lỗi chia động từ thì hiện tại đơn: chủ ngữ ngôi thứ 3 số ít cần thêm -s/-es vào động từ.", pen: 6 },
+        { regex: /\bi\s+very\s+(like|love)\b/i, msg: "Lỗi diễn đạt Việt-Anh: không viết 'I very like', hãy sửa thành 'I really like' hoặc 'I like ... very much'.", pen: 6 },
+        { regex: /\b(like|want)\s+(play|go|read|eat|visit|watch|learn|walk|study|become)\b/i, msg: "Sau 'like' dùng V-ing/to V ('like playing'); sau 'want' dùng 'to V' ('want to visit').", pen: 5 },
+        { regex: /\b(many|some|two|three|four|five|ten|twenty|lots of|a lot of)\s+(tree|flower|book|student|friend|club|room|eye|photo|gift|member|leaf|vegetable)\b/i, msg: "Thiếu dạng số nhiều sau 'many/some/số đếm' (ví dụ: 'many trees', 'five rooms').", pen: 6 },
+        { regex: /\bon\s+(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/, msg: "Lỗi chính tả: các thứ trong tuần cần viết hoa chữ cái đầu (ví dụ: 'Sunday').", pen: 3 },
+        { regex: /(^|[.!?]\s+)[a-z]/, msg: "Lỗi trình bày: chữ cái đầu câu cần được viết hoa.", pen: 4 }
+      ];
+
+      let grammarErrorCount = 0;
+      grammarChecks.forEach(rule => {
+        if (rule.regex.test(rawText)) {
+          badPenalty += rule.pen;
+          badNotes.push(rule.msg);
+          grammarErrorCount++;
+        }
+      });
+
+      if (grammarErrorCount === 0) {
+        goodNotes.push("Ngữ pháp và chia động từ cơ bản chính xác, không mắc lỗi phổ biến.");
+      }
+
+      // 4. Dấu câu kết thúc
+      if (!/[.!?]$/.test(rawText)) {
+        badPenalty += 4;
+        badNotes.push("Thiếu dấu chấm kết thúc câu ở cuối đoạn văn.");
+      }
+
+      // 5. Đánh giá câu & từ nối
+      const sentences = rawText.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const connectors = ["because", "and", "but", "so", "also", "when", "while", "after", "before", "first", "second"];
+      const usedConnectors = connectors.filter(c => new RegExp(`\\b${c}\\b`, "i").test(rawText));
+
+      if (usedConnectors.length >= 2) {
+        goodNotes.push(`Biết sử dụng từ nối (${usedConnectors.join(", ")}) giúp các câu liên kết mạch lạc.`);
+      } else {
+        improvePenalty += 10;
+        improveNotes.push("Nên thêm các từ nối lớp 6 như 'because' (giải thích lý do), 'and', 'also', 'so' để đoạn văn mượt mà hơn.");
+      }
+
+      if (sentences.length < 4 && wordCount >= 30) {
+        improvePenalty += 8;
+        improveNotes.push("Đoạn văn đang có ít câu hoặc câu bị viết dồn. Nên tách thành 5–6 câu rõ ý theo 4 câu hỏi gợi ý.");
+      } else if (sentences.length >= 4) {
+        goodNotes.push(`Bố cục đoạn văn rõ ràng với ${sentences.length} câu triển khai ý.`);
+      }
+
+      // Kiểm tra lặp từ
+      const freq = {};
+      words.forEach(w => {
+        const clean = w.toLowerCase().replace(/[^a-z]/g, "");
+        if (clean.length > 3 && !["that", "with", "this", "there", "very", "have", "they", "from"].includes(clean)) {
+          freq[clean] = (freq[clean] || 0) + 1;
+        }
+      });
+      const repeated = Object.keys(freq).filter(k => freq[k] >= 4);
+      if (repeated.length > 0) {
+        improvePenalty += 6;
+        improveNotes.push(`Từ "${repeated.join(", ")}" bị lặp lại nhiều lần, có thể thay bằng đại từ (it/they) hoặc từ đồng nghĩa.`);
+      } else {
+        improveNotes.push("Có thể thêm 1–2 tính từ miêu tả cảm xúc hoặc cảnh vật (ví dụ: peaceful, exciting, wonderful) để câu văn sinh động hơn.");
+      }
+
+      // Tính tỷ lệ % (Tổng = 100%)
+      badPenalty = Math.min(65, badPenalty);
+      improvePenalty = Math.min(40, Math.max(8, improvePenalty));
+      let pctGood = Math.max(15, 100 - badPenalty - improvePenalty);
+      const total = pctGood + badPenalty + improvePenalty;
+
+      pctGood = Math.round((pctGood / total) * 100);
+      let pctBad = Math.round((badPenalty / total) * 100);
+      let pctImprove = 100 - pctGood - pctBad;
+
+      if (pctImprove < 0) {
+        pctBad += pctImprove;
+        pctImprove = 0;
+      }
+
+      const score10 = ((pctGood + pctImprove * 0.5) / 10).toFixed(1);
+
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("gradeLabel").textContent = `Điểm quy đổi: ${score10} / 10`;
+
+      document.getElementById("pctGood").textContent = `${pctGood}%`;
+      document.getElementById("pctImprove").textContent = `${pctImprove}%`;
+      document.getElementById("pctBad").textContent = `${pctBad}%`;
+
+      document.getElementById("titleGood").textContent = `${pctGood}%`;
+      document.getElementById("titleBad").textContent = `${pctBad}%`;
+      document.getElementById("titleImprove").textContent = `${pctImprove}%`;
+
+      document.getElementById("barGood").style.width = `${pctGood}%`;
+      document.getElementById("barImprove").style.width = `${pctImprove}%`;
+      document.getElementById("barBad").style.width = `${pctBad}%`;
+
+      document.getElementById("listGood").innerHTML = (goodNotes.length ? goodNotes : ["Đã hoàn thành bước đầu viết đoạn văn tiếng Anh."]).map(n => `<li>${n}</li>`).join("");
+      document.getElementById("listBad").innerHTML = (badNotes.length ? badNotes : ["Không phát hiện lỗi ngữ pháp hoặc thiếu ý nghiêm trọng."]).map(n => `<li>${n}</li>`).join("");
+      document.getElementById("listImprove").innerHTML = improveNotes.map(n => `<li>${n}</li>`).join("");
+
+      lastEvaluation = {
+        submittedAt: new Date().toLocaleString("vi-VN"),
+        topicTitle: topic.title + " (" + topic.vi + ")",
+        wordCount: wordCount,
+        score10: score10,
+        pctGood: pctGood,
+        pctImprove: pctImprove,
+        pctBad: pctBad,
+        essay: rawText
+      };
+
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth" });
+      openSaveModal();
+    }
+
+    // Thay URL Web App Google Apps Script của bạn vào đây
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylGbRjC4xphB5YW8BhEmbUDu206dNRLmYgaw8a6ZwW9tONf0SN4EPscNjiSnGnw9iu/exec";
+    let lastEvaluation = null;
+
+    function openSaveModal() {
+      if (!lastEvaluation) {
+        evaluateEssay();
+        if (!lastEvaluation) return;
+      }
+      lastEvaluation.submittedAt = new Date().toLocaleString("vi-VN");
+      document.getElementById("metaTime").textContent = lastEvaluation.submittedAt;
+      document.getElementById("metaWords").textContent = lastEvaluation.wordCount + " từ";
+      document.getElementById("metaTopic").textContent = lastEvaluation.topicTitle;
+      document.getElementById("metaScore").textContent = lastEvaluation.score10 + " / 10";
+      document.getElementById("metaGood").textContent = lastEvaluation.pctGood + "%";
+      document.getElementById("metaImprove").textContent = lastEvaluation.pctImprove + "%";
+      document.getElementById("metaBad").textContent = lastEvaluation.pctBad + "%";
+
+      const statusEl = document.getElementById("saveStatusMsg");
+      statusEl.className = "status-msg";
+      statusEl.textContent = "";
+
+      const btn = document.getElementById("confirmSaveBtn");
+      btn.disabled = false;
+      btn.textContent = "OK - Lưu vào Sheets";
+
+      document.getElementById("saveModal").classList.add("show");
+      document.getElementById("studentNameInput").focus();
+    }
+
+    function closeSaveModal() {
+      document.getElementById("saveModal").classList.remove("show");
+    }
+
+    async function submitToGoogleSheets() {
+      const nameInput = document.getElementById("studentNameInput");
+      const classInput = document.getElementById("studentClassInput");
+      const statusEl = document.getElementById("saveStatusMsg");
+      const btn = document.getElementById("confirmSaveBtn");
+
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+
+      if (!studentName) {
+        statusEl.className = "status-msg error";
+        statusEl.textContent = "Vui lòng nhập tên học sinh trước khi bấm OK.";
+        nameInput.focus();
+        return;
+      }
+
+      if (!lastEvaluation) {
+        statusEl.className = "status-msg error";
+        statusEl.textContent = "Chưa có dữ liệu bài chấm. Vui lòng chấm điểm trước.";
+        return;
+      }
+
+      const payload = {
+        submittedAt: new Date().toLocaleString("vi-VN"),
+        studentName: studentName,
+        studentClass: studentClass,
+        topicTitle: lastEvaluation.topicTitle,
+        wordCount: lastEvaluation.wordCount,
+        score10: lastEvaluation.score10,
+        pctGood: lastEvaluation.pctGood,
+        pctImprove: lastEvaluation.pctImprove,
+        pctBad: lastEvaluation.pctBad,
+        essay: lastEvaluation.essay
+      };
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbwOrycTThMqpl-yaud-Nf0pUVSjBpLOhYbmeUgGCdkd8-BvIL7VrwM_7QgUdWrk5NTY/exec")) {
+        statusEl.className = "status-msg error";
+        statusEl.textContent = "Chưa cấu hình GOOGLE_SCRIPT_URL. Hãy dán link Web App Google Apps Script vào mã nguồn HTML.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Đang lưu...";
+      statusEl.className = "status-msg info";
+      statusEl.textContent = "Đang gửi dữ liệu lên Google Sheets...";
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusEl.className = "status-msg success";
+        statusEl.textContent = "OK! Đã gửi và lưu kết quả của " + studentName + " vào Google Sheets.";
+        btn.textContent = "Đã lưu";
+      } catch (err) {
+        statusEl.className = "status-msg error";
+        statusEl.textContent = "Lỗi khi gửi dữ liệu: " + err.message;
+        btn.disabled = false;
+        btn.textContent = "OK - Lưu vào Sheets";
+      }
+    }
+
+    // Khởi tạo
+    initFilters();
+    populateSelect();
+    loadTopic();
+  </script>
+</body>
+</html>
